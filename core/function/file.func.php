@@ -2,7 +2,7 @@
 /*
  * @Author: 小小酥很酥
  * @Date: 2020-10-10 14:20:59
- * @LastEditTime: 2026-08-12 20:17:19
+ * @LastEditTime: 2026-11-30 12:59:14
  * @Description:文件操作方法
  * @Copyright 2020 运城市盘石网络科技有限公司
  */
@@ -375,31 +375,28 @@ function traversal_one($dir, $mime = null, $jump = null)
     if (!is_dir($dir)) {
         return [];
     }
+    $files    = ['file' => [], 'dir' => [], 'orgin' => []];
+    $isWin    = stristr(PHP_OS, "WIN");
     $iterator = new RecursiveDirectoryIterator($dir, RecursiveDirectoryIterator::SKIP_DOTS);
     foreach ($iterator as $finfo) {
         $file = $finfo->getFileName();
-        if (stristr(PHP_OS, "WIN")) {
+        if ($isWin) {
             $file = gbk2utf8($file);
         }
         if ($jump && preg_match("/{$jump}/", $file)) {
             continue;
         }
         if ($finfo->isFile()) {
-            if ($mime === null) {
+            if ($mime === null || preg_match("/{$mime}$/i", $file)) {
                 $files['file'][]  = $file;
-                $files['orgin'][] = $finfo;
-                continue;
-            }
-            if (preg_match("/{$mime}$/i", $file)) {
-                $files['file'][]  = $file;
-                $files['orgin'][] = $finfo;
+                $files['orgin'][] = $finfo->getPathname();
             }
         } else {
             $files['dir'][]   = $file;
-            $files['orgin'][] = $finfo;
+            $files['orgin'][] = $finfo->getPathname();
         }
     }
-    return $files ?: [];
+    return $files;
 }
 /**
  * @description: 遍历文件夹下所有文件，多层遍历
