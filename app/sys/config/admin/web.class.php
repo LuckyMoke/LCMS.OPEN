@@ -2,7 +2,7 @@
 /*
  * @Author: 小小酥很酥
  * @Date: 2020-08-01 18:52:16
- * @LastEditTime: 2026-11-19 15:15:48
+ * @LastEditTime: 2026-12-06 15:41:46
  * @Description: 基本设置
  * @Copyright 2020 运城市盘石网络科技有限公司
  */
@@ -544,10 +544,6 @@ class web extends adminbase
                             ["title" => "DeepSeek(推荐)", "value" => "deepseek", "tab" => "code_deepseek"],
                             ["title" => "OpenAI兼容", "value" => "openai", "tab" => "code_openai"],
                         ]],
-                    ["layui" => "input", "title" => "API Key",
-                        "name"   => "LC[code][token]",
-                        "value"  => $PLG['code']['token'],
-                        "cname"  => "hidden code_deepseek"],
                     ["layui"      => "input", "title" => "接口地址",
                         "name"        => "LC[code][api]",
                         "value"       => $PLG['code']['api'],
@@ -557,7 +553,7 @@ class web extends adminbase
                     ["layui" => "input", "title" => "API Key",
                         "name"   => "LC[code][token]",
                         "value"  => $PLG['code']['token'],
-                        "cname"  => "hidden code_openai"],
+                        "cname"  => "hidden code_deepseek code_openai"],
                     ["layui" => "input", "title" => "模型名称",
                         "name"   => "LC[code][model]",
                         "value"  => $PLG['code']['model'],
