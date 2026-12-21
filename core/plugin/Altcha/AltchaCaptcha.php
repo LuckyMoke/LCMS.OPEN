@@ -24,7 +24,9 @@ class AltchaCaptcha
     public function html($args = [])
     {
         global $_L;
-        SESSION::set("lcms:altcha:hmacKey", uuid_create());
+        if (!SESSION::get("lcms:altcha:hmacKey")) {
+            SESSION::set("lcms:altcha:hmacKey", uuid_create());
+        }
         $args = array_merge([
             "id"               => "altcha-" . randstr(4),
             "name"             => "altcha",

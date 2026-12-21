@@ -2,7 +2,7 @@
 /*
  * @Author: 小小酥很酥
  * @Date: 2020-10-10 14:20:59
- * @LastEditTime: 2026-01-16 15:25:20
+ * @LastEditTime: 2026-12-07 11:18:35
  * @Description:文件加载类
  * @Copyright 2020 运城市盘石网络科技有限公司
  */
@@ -93,7 +93,6 @@ class LOAD
     /**
      * @description: 加载自有盘企文件
      * @param string $pname
-     * @param string $action
      * @return {*}
      */
     public static function own_pqfile($pname)

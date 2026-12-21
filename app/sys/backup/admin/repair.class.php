@@ -2,7 +2,7 @@
 /*
  * @Author: 小小酥很酥
  * @Date: 2020-11-16 14:40:28
- * @LastEditTime: 2026-11-23 15:43:54
+ * @LastEditTime: 2026-12-08 20:58:01
  * @Description:数据库修复
  * @Copyright 运城市盘石网络科技有限公司
  */
@@ -357,11 +357,15 @@ class repair extends adminbase
             $name  = $val['Column_name'];
             if ($val['Key_name'] == "PRIMARY") {
                 $type = "PRIMARY";
-            } elseif ($val['Non_unique'] == 1) {
-                $kname = $val['Key_name'] ?: $val['Column_name'];
-                $type  = $val['Index_type'];
             } else {
-                $type = "UNIQUE";
+                if ($val['Non_unique'] == 1) {
+                    $type = $val['Index_type'];
+                } else {
+                    $type = "UNIQUE";
+                }
+                if ($val['Key_name']) {
+                    $kname = $val['Key_name'];
+                }
             }
             if ($kname) {
                 $index[$kname]['type']   = $type;

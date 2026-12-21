@@ -20,6 +20,16 @@ class cut extends webbase
             exit;
         }
         list($x, $y, $type, $path) = explode(",", $style);
+        if (
+            !preg_match("/^\d{1,4}$/", (string) $x) ||
+            !preg_match("/^\d{1,4}$/", (string) $y)
+        ) {
+            header("HTTP/1.1 404 Not Found");
+            LCMS::X(404, "图片尺寸错误");
+            exit;
+        }
+        $x = intval($x);
+        $y = intval($y);
         if ($path) {
             $_L['plugin']['thumb']['type'] = 1;
         } else {
@@ -29,7 +39,10 @@ class cut extends webbase
         if (!is_file($path)) {
             $path = $_L['config']['web']['image_default'];
         }
-        if (!is_file($path)) {
+        if (
+            !is_file($path) ||
+            !preg_match("/\.(jpe?g|png|gif|bmp|webp|wpng|wbmp)$/i", $path)
+        ) {
             header("HTTP/1.1 404 Not Found");
             LCMS::X(404, "未找到图片");
             exit;

@@ -2,7 +2,7 @@
 /*
  * @Author: 小小酥很酥
  * @Date: 2020-10-10 14:20:59
- * @LastEditTime: 2026-04-09 11:37:57
+ * @LastEditTime: 2026-12-21 18:54:30
  * @Description:缩略图生成类
  * @Copyright 2020 运城市盘石网络科技有限公司
  */
@@ -160,8 +160,7 @@ class THUMB
             "image/vnd.wap.wbmp",
             "image/x-up-wpng",
         ]) || ($x == 0 && $y == 0)) {
-            header("content-type: {$img_info['mime']}");
-            echo file_get_contents($path);
+            header("HTTP/1.1 404 Not Found");
             exit;
         }
         switch ($img_info['mime']) {
