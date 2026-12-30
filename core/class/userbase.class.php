@@ -325,8 +325,9 @@ class USERBASE
                 self::userBand($user, $openid);
                 break;
         }
-        //超管下级用户注册，默认打开第一个应用
-        if ($_L['ROOTID'] == 0 && self::UCFG()['reg']['defaultapp'] > 0) {
+        //超管下级用户注册，按默认展示设置打开应用
+        $defaultapp = self::UCFG()['reg']['defaultapp'] ?? 0;
+        if ($_L['ROOTID'] == 0 && $defaultapp > 0) {
             LCMS::config([
                 "do"   => "save",
                 "name" => "menu",
@@ -335,8 +336,8 @@ class USERBASE
                 "lcms" => $user['id'],
                 "form" => [
                     "default" => [
-                        "on"   => 1,
-                        "name" => "",
+                        "on"   => $defaultapp,
+                        "name" => $defaultapp == 2 ? (self::UCFG()['reg']['defaultapp_name'] ?? "") : "",
                     ],
                 ],
             ]);

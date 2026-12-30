@@ -78,9 +78,13 @@ class pay extends webbase
                 }
             }
         }
-        echo json_encode([
-            "code"    => "SUCCESS",
-            "message" => "成功",
-        ]);
+        if (isset($result['output'])) {
+            echo $result['output'];
+        } else {
+            echo json_encode([
+                "code"    => "SUCCESS",
+                "message" => "成功",
+            ]);
+        }
     }
 }

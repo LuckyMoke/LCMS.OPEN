@@ -47,13 +47,19 @@ class TABLE
     }
     /**
      * @description: 删除表格数据
-     * @param array|string $args [table, form, id, fake]
+     * @param array|string $args [table, form, id, fake, lcms]
      * @return bool
      */
     public static function del($args)
     {
         global $_L;
+        $haslcms = false;
+        $lcms    = 0;
         if ($args && is_array($args)) {
+            if (array_key_exists("lcms", $args)) {
+                $haslcms = true;
+                $lcms    = $args['lcms'];
+            }
             $args['form'] = $args['form'] ?: $_L['form']['LC'];
             if ($args['id']) {
                 unset($args['form']);
@@ -65,6 +71,13 @@ class TABLE
             ];
         } else {
             return false;
+        }
+        if ($haslcms) {
+            $lcms = $lcms === null || $lcms === "" ? ($_L['ROOTID'] ?? 0) : $lcms;
+            if (!is_numeric($lcms)) {
+                return false;
+            }
+            $lcms = (int) $lcms;
         }
         if (!empty($args['id']) && preg_match('/^[0-9,]+$/', $args['id'])) {
             $rawids = $args['id'];
@@ -81,6 +94,10 @@ class TABLE
             $bind  = [
                 ":ids" => $ids,
             ];
+            if ($haslcms) {
+                $where .= " AND lcms = :lcms";
+                $bind[":lcms"] = $lcms;
+            }
             if ($args['fake'] && is_string($args['fake'])) {
                 list($name, $value) = explode(":", $args['fake'], 2);
                 if (!preg_match('/^[a-zA-Z0-9_]+$/', $name)) {

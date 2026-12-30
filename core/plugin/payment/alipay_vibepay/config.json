@@ -1,0 +1,42 @@
+{
+    "info": {
+        "title": "支付宝VibePay",
+        "name": "alipay_vibepay"
+    },
+    "form": [{
+        "layui": "radio",
+        "title": "运行环境",
+        "name": "LC[alipay_vibepay][gatewayurl]",
+        "value": "gatewayurl",
+        "cname": "hidden payment_alipay_vibepay",
+        "radio": [{
+            "title": "正式环境",
+            "value": "0"
+        }, {
+            "title": "沙箱环境",
+            "value": "1"
+        }]
+    }, {
+        "layui": "input",
+        "title": "APPID",
+        "name": "LC[alipay_vibepay][appid]",
+        "value": "appid",
+        "cname": "hidden payment_alipay_vibepay"
+    }, {
+        "layui": "textarea",
+        "title": "支付宝公钥",
+        "name": "LC[alipay_vibepay][publickey]",
+        "value": "publickey",
+        "placeholder": "请填入支付宝公钥内容",
+        "tips": "请填入支付宝公钥内容",
+        "cname": "hidden payment_alipay_vibepay"
+    }, {
+        "layui": "textarea",
+        "title": "应用私钥",
+        "name": "LC[alipay_vibepay][privatekey]",
+        "value": "privatekey",
+        "placeholder": "请填入应用私钥内容",
+        "tips": "请填入应用私钥内容",
+        "cname": "hidden payment_alipay_vibepay"
+    }]
+}

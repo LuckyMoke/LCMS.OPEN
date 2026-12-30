@@ -2,7 +2,7 @@
 /*
  * @Author: 小小酥很酥
  * @Date: 2020-10-10 14:20:59
- * @LastEditTime: 2024-03-29 11:17:14
+ * @LastEditTime: 2026-12-22 15:47:30
  * @Description:下单支付操作类
  * @Copyright 2020 运城市盘石网络科技有限公司
  */
@@ -64,9 +64,14 @@ class PAYS
     public static function payment_list($payment = "")
     {
         global $_L;
+        $where = "payment = :payment";
+        if ($payment == "alipay") {
+            $payment = "alipay%";
+            $where   = "payment LIKE :payment";
+        }
         $list = $payment ? sql_getall([
             "table" => "payment",
-            "where" => "payment = :payment AND lcms = :lcms",
+            "where" => "{$where} AND lcms = :lcms",
             "order" => "id DESC",
             "bind"  => [
                 ":payment" => $payment,

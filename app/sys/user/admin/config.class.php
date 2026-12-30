@@ -52,6 +52,13 @@ class config extends adminbase
                     "type" => "sys",
                     "cate" => "admin",
                 ]);
+                $applist = [];
+                foreach (LEVEL::applist("open", true) ?: [] as $name => $app) {
+                    $applist[] = [
+                        "title" => $app['title'],
+                        "value" => $name,
+                    ];
+                }
                 $form = [
                     "base" => [
                         ["layui" => "title", "title" => "登录设置"],
@@ -183,9 +190,17 @@ class config extends adminbase
                             "name"   => "LC[reg][defaultapp]",
                             "value"  => $config['reg']['defaultapp'] ?: 0,
                             "radio"  => [
-                                ["title" => "欢迎页", "value" => 0],
-                                ["title" => "第一个应用", "value" => 1],
+                                ["title" => "欢迎页", "value" => 0, "tab" => "tab_defapp0"],
+                                ["title" => "第一个应用", "value" => 1, "tab" => "tab_defapp1"],
+                                ["title" => "指定应用", "value" => 2, "tab" => "tab_defapp2"],
                             ],
+                        ],
+                        ["layui" => "select", "title" => "指定应用",
+                            "name"   => "LC[reg][defaultapp_name]",
+                            "value"  => $config['reg']['defaultapp_name'],
+                            "cname"  => "hidden tab_defapp2",
+                            "option" => $applist,
+                            "tips"   => "需确保注册用户的默认权限包含该应用",
                         ],
                         ["layui"   => "checkbox", "title" => "注册字段",
                             "checkbox" => [
@@ -213,7 +228,15 @@ class config extends adminbase
                     ],
                 ];
                 if (!LCMS::SUPER() && $CFG['login']['mode'] < 1) {
-                    unset($form['base'][1], $form['base'][23]);
+                    foreach ($form['base'] as $index => $item) {
+                        if (in_array($item['name'] ?? "", [
+                            "LC[login][mode]",
+                            "LC[reg][defaultapp]",
+                            "LC[reg][defaultapp_name]",
+                        ])) {
+                            unset($form['base'][$index]);
+                        }
+                    }
                 }
                 require LCMS::template("own/config/index");
                 break;

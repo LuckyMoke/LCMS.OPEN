@@ -109,7 +109,7 @@ class index extends adminbase
                         $homeurl = reset($applist)['url'];
                         break;
                     case '2':
-                        $homeurl = $applist[$config['default']['name']]['url'];
+                        $homeurl = $applist[$config['default']['name']]['url'] ?: $homeurl;
                         break;
                 }
             } elseif (!LCMS::SUPER()) {
@@ -120,7 +120,11 @@ class index extends adminbase
                     "lcms" => $_L['LCMSADMIN']['lcms'],
                 ]);
                 if ($ucfg['reg']['defaultapp'] > 0) {
-                    $homeurl = reset($applist)['url'];
+                    if ($ucfg['reg']['defaultapp'] == 2) {
+                        $homeurl = $applist[$ucfg['reg']['defaultapp_name']]['url'] ?: $homeurl;
+                    } else {
+                        $homeurl = reset($applist)['url'];
+                    }
                 }
             }
         }
